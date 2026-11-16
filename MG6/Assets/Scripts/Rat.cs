@@ -22,7 +22,14 @@ public class Rat : MonoBehaviour
         // If the Rat collides with a GameObject with the "Attack" tag,
         //      call SpawnSmallRat() _spawnAmount number of times to spawn
         //      more rats. (The spawning logic is written for you.)
-        //
+        if (collision.gameObject.CompareTag("Attack"))
+        {
+            for (int i = 0; i < _spawnAmount; i++)
+            {
+                SpawnSmallRat();
+            }
+            gameObject.transform.localScale -= new Vector3(_shrinkAmount, _shrinkAmount, 0);
+        }
         // Also, shrink the original Rat by _shrinkAmount amount.
         //
         // STEP 3
@@ -60,9 +67,9 @@ public class Rat : MonoBehaviour
         //      rotation correctly.
         // Your game should look exaclty like the finished example.
 
-        //float randomAngle = Random.Range(0, 360);
-        //Vector3 rotationAngles = new Vector3(0, randomAngle, 0);
-        //rat.transform.Rotate(rotationAngles);
+        float randomAngle = Random.Range(0, 360);
+        Vector3 rotationAngles = new Vector3(0, 0, randomAngle);
+        rat.transform.Rotate(rotationAngles);
 
         // STEP 3 -------------------------------------------------------------
     }

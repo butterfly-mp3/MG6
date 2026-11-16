@@ -60,11 +60,18 @@ public class Cat : MonoBehaviour
         // STEP 1 -------------------------------------------------------------
         // Add code here to allow the player to pass through the underside of
         //      platforms.
-        // Check if the player is moving upwards, and if so, diable their
+        // Check if the player is moving upwards, and if so, disable their
         //      collider.
         // You might want to check the Rigidbody2D scripting documentation
         //      for a useful variable :)
-        
+        if (_rigidbody.linearVelocity.y > 0)
+        {
+            _collider.enabled = false;
+        }
+        else
+        {
+            _collider.enabled = true;
+        }
 
         
         // STEP 1 -------------------------------------------------------------
