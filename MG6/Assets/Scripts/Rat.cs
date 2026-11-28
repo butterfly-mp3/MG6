@@ -29,6 +29,12 @@ public class Rat : MonoBehaviour
                 SpawnSmallRat();
             }
             gameObject.transform.localScale -= new Vector3(_shrinkAmount, _shrinkAmount, 0);
+            SpawnExplosion(_colors[_colorIndex]);
+            _colorIndex++;
+            if (_colorIndex == 2)
+            {
+                _colorIndex = 0;
+            }
         }
         // Also, shrink the original Rat by _shrinkAmount amount.
         //
@@ -40,6 +46,7 @@ public class Rat : MonoBehaviour
         // Each time the Rat is kicked, the explosion should be a different
         //      color: first yellow, then red, then blue, then looping back
         //      around to yellow, etc.
+        
 
 
         // STEP 2 -------------------------------------------------------------
